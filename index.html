@@ -1,0 +1,83 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Tracker PWA</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        body { font-family: system-ui; margin: 0; padding: 1rem; background: #f5f5f5; }
+        .card { background: white; padding: 1.5rem; border-radius: 12px; margin: 1rem 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .metric { text-align: center; font-size: 1.2rem; font-weight: bold; }
+        .positive { color: #10b981; }
+        .negative { color: #ef4444; }
+        input, select, button { width: 100%; padding: 0.75rem; margin: 0.5rem 0; border: 1px solid #d1d5db; border-radius: 8px; box-sizing: border-box; }
+        button { background: #3b82f6; color: white; border: none; font-weight: bold; cursor: pointer; }
+        button:hover { background: #2563eb; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>💰 Quick Balance</h2>
+        <div id="balance" class="metric">$0.00</div>
+    </div>
+    
+    <div class="card">
+        <h3>➕ Add Transaction</h3>
+        <input type="date" id="date">
+        <input type="text" id="desc" placeholder="Description">
+        <input type="number" id="amount" placeholder="Amount" step="0.01">
+        <select id="category">
+            <option value="groceries">Groceries</option>
+            <option value="rent">Rent</option>
+            <option value="salary">Salary</option>
+        </select>
+        <button onclick="addTransaction()">Add</button>
+    </div>
+
+    <script>
+        // PWA Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+        
+        // Local storage operations
+        function getData() {
+            return JSON.parse(localStorage.getItem('finance') || '[]');
+        }
+        
+        function saveData(data) {
+            localStorage.setItem('finance', JSON.stringify(data));
+        }
+        
+        function updateBalance() {
+            const data = getData();
+            const balance = data.reduce((sum, t) => sum + t.amount, 0);
+            document.getElementById('balance').textContent = 
+                `$${balance.toFixed(2)} ${balance >= 0 ? '😊' : '😟'}`;
+            document.getElementById('balance').className = 
+                balance >= 0 ? 'metric positive' : 'metric negative';
+        }
+        
+        function addTransaction() {
+            const data = getData();
+            const trans = {
+                id: Date.now(),
+                date: document.getElementById('date').value,
+                desc: document.getElementById('desc').value,
+                amount: parseFloat(document.getElementById('amount').value),
+                category: document.getElementById('category').value
+            };
+            data.push(trans);
+            saveData(data);
+            updateBalance();
+            // Reset form
+            document.getElementById('desc').value = '';
+            document.getElementById('amount').value = '';
+        }
+        
+        updateBalance();
+    </script>
+</body>
+</html>

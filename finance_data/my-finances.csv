@@ -1,0 +1,10 @@
+id,date,description,category,amount,type,account,notes,recurring_id
+1,2026-05-01,Test Salary,salary,1000.0,income,main,,
+2,2026-05-01,Sample Salary,salary,5000.0,income,main,,
+3,2026-05-01,Salary,salary,5000.0,income,main,,
+4,2026-05-01,Rent,rent,1200.0,expense,main,,
+5,2024-01-01,Salary,salary,5000.0,income,main,,
+6,2024-01-02,Rent,rent,1200.0,expense,main,,
+7,2026-05-01,Rent,rent,1200.0,expense,main,,
+8,2026-06-01,Rent,rent,1200.0,expense,main,,
+9,2026-07-01,Rent,rent,1200.0,expense,main,,
