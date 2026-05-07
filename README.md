@@ -1,13 +1,21 @@
 An AI-powered finance management and analytics application designed to help users track expenses, analyze spending habits, and gain smart financial insights through data visualization and automation.
 
 🚀 Features
+
 📊 Expense Tracking & Categorization
+
 🤖 AI-Based Financial Insights
+
 📈 Interactive Charts & Visualizations
+
 💵 Budget Planning & Monitoring
+
 🔍 Spending Pattern Analysis
+
 📂 Transaction History Management
+
 📉 Financial Reports Generation
+
 🔐 Secure Data Handling
 
 🛠️ Tech Stack
